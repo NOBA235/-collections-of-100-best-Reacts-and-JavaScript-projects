@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noba Grocery</title>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+body{
+  background-color: rgb(216, 207, 195);
+  display: flex;  
+  flex-direction: column;    
+  align-items: center;
+ 
+}
+header{
+  width: 100%;
+}
+.navbar{
+  background-color: peru;
+  padding: 10px;
+  width: 100%;
+}
+.navbar ul{ 
+  display: flex;
+  font-size: 1.2rem;
+   list-style: none;
+  justify-content: space-between;
+}
+.navlinks{
+  text-decoration: none;
+  transform: color;
+  color:rgb(214, 221, 214)
+}
+li a:hover{
+  color: aliceblue;
+  transition:.3s ease-in;
+}
+
+.gallery{
+  height:200px;
+  padding: 8px;
+  border-radius: 20px;
+  width:100%;
+  border: 1px solid rgb(201, 178, 178);
+}
+.gallery img{
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+  border-radius: 20px;
+
+}
+
+ @media (max-width:765px) {
+  .navbar ul{
+    display: none;
+    flex-direction:column;
+    top: 50px;
+    left:0;
+    width: 100%; 
+    padding: 10px;
+    background-color: peru;
+    height: 100px;
+    position: absolute;
+  }
+ .navbar ul.active{
+  display: flex;
+  
+}
+.navbar ul.unactive{
+  display: none;
+}
+.hamburger{
+  display: flex;
+}
+}
+
+    .hamburger {
+      width: 30px;
+      height: 22px;
+      margin: 10px;
+      display: none;
+      flex-direction: column;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+     height: 4px;      
+    background-color: black;
+    border-radius: 2px;
+     transition: 0.3s;
+    }
+ 
+.projects{
+  margin-top: 10px;
+  background-color: rgb(109, 90, 54);
+  padding: 4px;
+  height:300px;
+  width: 100%;
+  display: flex;
+}
+.project-grid{
+  
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <ul id="menu">
+        <li><a href="home.html" class="navlinks">Home</a></li>
+             <li><a href="home.html" class="navlinks">contact</a></li>
+                  <li><a href="home.html" class="navlinks">Product</a></li>
+                       <li><a href="home.html" class="navlinks">Help Desk</a></li>
+                      
+      </ul>
+          <div class="hamburger" id="ham">
+                       <span></span>
+                       <span></span>
+                       <span></span>
+                    
+    
+                  
+      </div>
+
+    </nav>
+    <h1>All Grocery shops in Your pocket</h1>
+    <p>Shops all kitchen goods,aceessaries — all in one place!</p>
+  </header>
+   <h2>Check Out Our Wide range of Groceries</h2>
+  <section class="gallery">
+        <div class="slideshow">
+      <img src="ecom.png" class="slide" alt="Image 1">
+      <img src="ecom.png" class="slide" alt="Image 2">
+      <img src=" express.png" class="slide" alt="Image 3">
+    </div>
+  </section>
+
+  <section class="music">
+    <h2>🎵 Music Player</h2>
+    <audio controls>
+      <source src="music.mp3" type="audio/mpeg">
+      Your browser does not support the audio tag.
+    </audio>
+  </section>
+
+  <section class="video">
+    <h2>🎬 Video Player</h2>
+    <video controls width="600">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </section>
+ <section class="projects">
+  <div class="project-grid" id="project-card">
+  <img src="ecom.png" class="slide" alt="Image 1">
+      <img src="ecom.png" class="slide" alt="Image 2">
+      <img src=" express.png" class="slide" alt="Image 3">
+  </div>
+ </section>
+  <footer>
+    <p>Made with ❤️ by Noba</p>
+  </footer>
+
+    
+  <script>
+       
+ const hamburger=document.getElementById("ham");
+ const menu=document.getElementById("menu");
+  hamburger.addEventListener('click',()=>{
+    menu.classList.toggle("active");
+  });
+  if(active){
+    hamburger.addEventListener('click',()=>{
+menu.classList.toggle("unactive");
+    })
+  }
+
+  
+
+
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slide");
+
+// Function to show slides one by one
+function showSlides() {
+  // Hide all slides
+  slides.forEach(slide => (slide.style.display = "none"));
+
+  // Move to the next slide
+  slideIndex++;
+
+  // Reset to first image if reached the end
+  if (slideIndex > slides.length) {
+    slideIndex = 1;
+  }
+
+  // Show the current slide
+  
+
+  slides[slideIndex - 1].style.display = "block";// Change image every 3 secondsample
+
+}
+// Start slideshow once page loads
+window.addEventListener("load", showSlides);
+
+
+  </script>
+</body>
+</html>
